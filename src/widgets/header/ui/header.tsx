@@ -43,7 +43,7 @@ export function Header() {
   const { data: me } = useMe();
   const hasAccessToken = useAuthStore((s) => !!s.accessToken);
   const isAuthorized = hasAccessToken && !!me;
-
+  console.log('me', me)
   const [currentCity] = useState(1);
   const [currentLang] = useState("RU");
   const cartModal = useModal("cart-modal");
@@ -156,7 +156,7 @@ export function Header() {
 
           {isAuthorized ? (
             <button
-              onClick={() => push("/profile")}
+              onClick={() => push("/profile/settings")}
               aria-label="Профиль"
               className={squareButton}
             >
@@ -184,7 +184,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Выпадающее меню для экранов уже xl */}
+
       {mobileMenu.isOpen && (
         <div className="xl:hidden absolute left-0 right-0 top-full mt-2 rounded-2xl bg-white p-4 md:p-6 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.25)]">
           <nav>
